@@ -1,5 +1,6 @@
 'use client';
 
+import FormInput from "@/components/common/form-input";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormField, FormLabel, FormItem, FormControl, FormMessage } from "@/components/ui/form";
@@ -29,33 +30,19 @@ export default function Login() {
                 <Form {...form}>
                     <form onSubmit={onSubmit} className="space-y-4">
                         {/* email */}
-                        <FormField control={form.control} name="email" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Email</FormLabel>
-                                <FormControl>
-                                    <Input 
-                                        {...field}  
-                                        type="email" 
-                                        placeholder="insert your email" 
-                                        autoComplete="off" />
-                                </FormControl>
-                                <FormMessage className="text-xs"/> 
-                            </FormItem>
-                        )}/>
+                        <FormInput 
+                          form={form} 
+                          type="email"
+                          name="email" 
+                          label="Email"
+                          placeholder="Insert email here"/>
                         {/* password */}
-                        <FormField control={form.control} name="password" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Password</FormLabel>
-                                <FormControl>
-                                    <Input 
-                                        {...field}  
-                                        type="password" 
-                                        placeholder="********" 
-                                        autoComplete="off" />
-                                </FormControl>
-                                <FormMessage className="text-xs"/> 
-                            </FormItem>
-                        )}/>
+                        <FormInput 
+                          form={form} 
+                          type="password"
+                          name="password" 
+                          label="Password"
+                          placeholder="********"/>
                         <Button type="submit">Login</Button>
                     </form>
                 </Form>
